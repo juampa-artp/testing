@@ -1,0 +1,121 @@
+/* Dedicated Full-Screen Scanner Styles */
+.scanner-layout {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #040A1E; /* Dark Galaxy mode forces the camera to pop */
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    z-index: 9999; /* Ensure it covers everything */
+}
+
+.scanner-header {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(4, 10, 30, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 10;
+}
+.scanner-header h2 { margin: 0; font-size: 1.2rem; font-weight: bold}
+
+.back-button {
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.back-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.scanner-viewport {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.video-feed {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures no black bars on different phone aspect ratios */
+    z-index: 1;
+}
+
+/* The targeting reticle */
+.scanner-overlay {
+    top: 10%;
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    z-index: 2;
+    box-shadow: 0 0 0 10000px rgba(0, 0, 0, 0.6); /* Darkens everything OUTSIDE the box */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none; /* Lets clicks pass through to the video feed */
+}
+
+@keyframes scan {
+    0% { transform: translateY(-120px); }
+    50% { transform: translateY(120px); }
+    100% { transform: translateY(-120px); }
+}
+
+/* Result Popup Overlay */
+.result-overlay {
+    position: absolute;
+    top: 0%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.result-overlay h1 {margin-top: 20px; font-size: 2.5rem; text-align: center; }
+
+.result-overlay p {font-size: 1.5rem; opacity: 0.9; margin-bottom: 5px; }
+
+.result-overlay.success {
+    background-color: rgba(16, 185, 129, 0.9); /* Emerald Green */
+}
+
+.result-overlay.error {
+    background-color: rgba(239, 68, 68, 0.9); /* Ruby Red */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+    .scanner-overlay {
+            width: 90%;
+            height: 60%;
+    }
+}

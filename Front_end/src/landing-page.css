@@ -1,0 +1,182 @@
+/* src/landing-page.css */
+
+/* --- LAYOUT ARCHITECTURE --- */
+.split-screen-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 80vh;
+}
+
+/* Context: We removed the hardcoded background-color here so the specific sides can inherit from main.css */
+.partition {
+  padding: 80px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; 
+  position: relative;
+  overflow: hidden;
+}
+
+/* Context: Linking the backgrounds to the variables you defined in main.css */
+.participant-side {
+  background-color: var(--bg-color, #FFFDF9);
+  color: var(--text-color, #1A1A1A);
+}
+
+.admin-side {
+  background-color: var(--admin-bg, #F7F2EB);
+  color: var(--admin-text-main, #081F5C);
+}
+
+.partition > * {
+  position: relative;
+  z-index: 1;
+}
+
+.partition h1 {
+  margin-top: 0;
+  margin-bottom: 10px; /* Reduced margin to fit the new subtitles */
+  text-align: center;
+  font-size: 2.5rem;
+}
+
+/* Context: Ensuring headers use the correct theme colors */
+.participant-side h1 { color: var(--text-color); }
+.admin-side h1 { color: var(--admin-text-main); }
+
+/* --- THE BIG BACKGROUND BLOBS --- */
+.participant-side::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 60%;
+  border-radius: 40%;
+  filter: blur(90px);
+  z-index: 0;
+  animation: pulse 8s infinite alternate ease-in-out; /* Added smooth floating animation */
+}
+.admin-side::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 90%;
+  filter: blur(60px);
+  z-index: 0;
+}
+
+/* Context: Warm/Energetic gradient blob for participants (Magenta + Tangerine) */
+.participant-side::before {
+  background: linear-gradient(135deg, rgba(216, 27, 96, 0.4), rgba(255, 140, 0, 0.4));
+}
+
+/* Context: Cosmic gradient blob for Admins (Planetary + Universe blue) */
+.admin-side::before {
+  background: linear-gradient(135deg, rgba(51, 78, 172, 0.3), rgba(112, 150, 209, 0.3));
+}
+
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  100% { transform: translate(-50%, -50%) scale(1.05); }
+}
+
+/* --- FEATURE LISTS & CARDS --- */
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: 300px;
+  text-align: center;
+  align-items: center;
+  z-index: 1;
+  margin-bottom: 30px;
+  margin-top: 20px; /* Added spacing from the subtitle */
+}
+
+.feature-item {
+  font-size: 1.1rem;
+  padding: 12px 24px;
+  border-radius: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  transition: transform 0.2s;
+}
+
+.feature-item:hover {
+  transform: translateY(-2px); /* Slight lift on hover */
+}
+
+/* Context: Participant side gets the Glassmorphism treatment */
+.participant-side .feature-item {
+  color: var(--text-color);
+  background: var(--glass-bg, rgba(255, 255, 255, 0.4));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.6));
+  box-shadow: var(--glass-shadow, 0 8px 32px 0 rgba(216, 27, 96, 0.1));
+}
+
+/* Context: Admin side gets the clean, crisp Cosmic Office treatment */
+.admin-side .feature-item {
+  color: var(--admin-text-main);
+  background: var(--admin-surface, #FFFFFF);
+  border: 1px solid var(--admin-card-border, #BAD6EB);
+  box-shadow: 0 4px 12px rgba(8, 31, 92, 0.05);
+}
+
+.local-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0% 5%;
+}
+
+/* --- BUTTON OVERRIDES --- */
+/* Context: Ensuring buttons match their respective sides */
+.participant-side .action-button.primary {
+  background-color: var(--sec-text-color);
+  color: var(--bg-color);
+}
+
+.participant-side p { opacity: 0.8; text-align: center; margin: 0 0 20px 0; max-width: 300px; }
+
+.admin-side .action-button.primary {
+  background-color: var(--admin-accent); /* Planetary Blue */
+  color: #FFFFFF;
+}
+
+.admin-side p { opacity: 0.8; text-align: center; margin: 0 0 20px 0; max-width: 300px; }
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+@media (max-width: 768px) {
+  .split-screen-container {
+    grid-template-columns: 1fr; 
+  }
+
+  .partition {
+    padding: 60px 20px; 
+    min-height: 50vh; 
+  }
+  .participant-side {
+    padding: 0%;
+  }
+  
+  .participant-side::before {
+    width: 80%; /* Increased size on mobile so the glow is visible */
+    height: 80%;
+    filter: blur(60px);
+  }
+}

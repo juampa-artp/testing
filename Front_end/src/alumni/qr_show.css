@@ -1,0 +1,77 @@
+
+.forbidden-container {
+    margin-top: 10vh;
+    text-align: center;
+}
+
+.forbidden-title {
+    font-size: 4rem;
+    color: #ff4d4f;
+    margin: 0;
+}
+
+.forbidden-subtitle {
+    color: var(--text-color, #1A1A1A);
+    margin-top: 10px;
+}
+
+.loading-container {
+    margin-top: 10vh;
+    text-align: center;
+}
+
+.loading-title {
+    color: var(--text-color, #1A1A1A);
+}
+
+.loading-text {
+    color: var(--text-color, #1A1A1A);
+    opacity: 0.8;
+}
+
+.qr-screen-container {
+    margin-top: 5vh;
+    text-align: center;
+}
+
+.qr-screen-title {
+    margin-bottom: 5px;
+    color: var(--text-color, #1A1A1A);
+}
+
+.qr-screen-text {
+    color: var(--text-color, #1A1A1A);
+    opacity: 0.8;
+    margin-bottom: 30px;
+}
+
+.qr-code-container {
+    /* Kept slightly more opaque than standard glass so the QR code scans perfectly under all lighting conditions */
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.6));
+    box-shadow: var(--glass-shadow, 0 8px 32px 0 rgba(216, 27, 96, 0.1));
+    display: inline-block;
+}
+
+.qr-code-image {
+    width: 200px;
+    height: 200px;
+    display: block;
+}
+
+.qr-code-id {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: var(--text-color, #1A1A1A);
+    opacity: 0.8;
+    font-family: monospace;
+}
+
+.qr-screen-button {
+    margin-top: 30px;
+    width: 100%;
+    background-color: var(--sec-text-color, #1A1A1A);
+    color: var(--bg-color, #FFFDF9);
+}

@@ -1,0 +1,137 @@
+
+.project-page-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.project-page-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-color, #1A1A1A); 
+    opacity: 0.8;
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.project-item {
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.6));
+    background: var(--glass-bg, rgba(255, 255, 255, 0.4));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--text-color, #1A1A1A);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.project-item.selected {
+    border: 2px solid var(--text-color, #1A1A1A);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.project-item.disabled {
+    background-color: rgba(200, 200, 200, 0.3);
+    opacity: 0.5;
+    cursor: not-allowed;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.project-item-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.project-title {
+    margin: 0;
+    color: var(--text-color, #1A1A1A);
+}
+
+.project-tags {
+    display: flex;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--text-color, #1A1A1A);
+    opacity: 0.85;
+    margin-top: 4px;
+}
+
+.project-tag {
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.project-tag.date {
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--glass-border);
+}
+
+.project-tag.duration {
+    background-color: var(--text-color, #1A1A1A);
+    color: var(--bg-color, #FFFDF9);
+    font-weight: bold;
+}
+
+.project-status .selected-text {
+    color: var(--text-color, #1A1A1A);
+    font-weight: bold;
+}
+
+.project-status .conflict-text {
+    color: #999;
+    font-size: 0.85rem;
+}
+
+.terms-container {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.terms-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.terms-label {
+    font-size: 0.9rem;
+    color: var(--text-color, #1A1A1A);
+    cursor: pointer;
+}
+
+.terms-link {
+    color: var(--text-color, #1A1A1A);
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.submit-button {
+    margin-top: 30px;
+    width: 100%;
+    height: 50px;
+    background-color: var(--sec-text-color);
+    padding: 2%;
+}
+
+.project-page-container h1 {
+    color: var(--text-color, #1A1A1A);
+}
+
+@media (max-width: 768px) {
+    .project-list {
+        padding: 2%;
+    }
+
+}
