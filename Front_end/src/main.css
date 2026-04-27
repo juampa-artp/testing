@@ -23,6 +23,7 @@
   --fill-normal: rgba(112, 150, 209, 0.2); /* Universe with transparency */
   --fill-warning: rgba(255, 152, 0, 0.2); /* Keeping standard orange for warnings */
   z-index: 1;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 .admin.dark-mode {
@@ -162,7 +163,7 @@ body, html {
 }
 
 h1 {
-  color: #012608;
+  color: inherit;
   margin-top: 0;
   z-index: 1;
 }

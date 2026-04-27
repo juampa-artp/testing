@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './login.css';
+import { useAuth } from '../auth_funcs.jsx'; 
 
 export default function LoginPage() {
   // Context: Initialize the navigation tool
   const navigate = useNavigate();
+
+  const { loginAs } = useAuth();
 
   // Context: These hooks create memory spaces to store what the user types.
   // They start as empty strings ("").
@@ -29,6 +32,8 @@ export default function LoginPage() {
     // If it passes, clear any old errors
     setEmailError('');
     
+    const roleToAssign = email.includes('admin') ? 'admin' : 'colaborador';
+    loginAs(roleToAssign);
     // ... Proceed to send data to the backend!
     console.log("Data is valid and ready for Python:", email, password);
     navigate('/dashboard');

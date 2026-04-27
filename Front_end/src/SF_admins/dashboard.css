@@ -1,33 +1,201 @@
 /* src/dashboard.css */
 
+/* --- CORE LAYOUT ARCHITECTURE --- */
 .admin-layout {
-  min-height: 100vh;
+  height: 100vh;
   background-color: var(--admin-bg, #F7F2EB);
   color: var(--admin-text-main, #081F5C);
   display: flex;
+  flex-direction: row; /* Changed from column to row for Sidebar */
+  overflow: hidden; /* Prevents double scrollbars */
+}
+
+/* --- SIDEBAR COMPONENTS --- */
+.admin-sidebar {
+  width: 260px;
+  background-color: var(--admin-surface, #FFFFFF);
+  border-right: 1px solid var(--admin-card-border, #BAD6EB);
+  display: flex;
   flex-direction: column;
+  z-index: 50;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.sidebar-header {
+  padding: 20px 24px;
+  height: 72px; /* Matches the top nav height */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--admin-card-border, #BAD6EB);
+}
+
+.sidebar-brand {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--admin-text-main, #081F5C);
+  letter-spacing: -0.5px;
+}
+
+.sidebar-nav {
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1; /* Pushes footer to the bottom */
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  color: var(--admin-text-muted, #7096D1);
+  background: transparent;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.nav-item:hover {
+  background-color: rgba(51, 78, 172, 0.05); /* Subtle highlight */
+  color: var(--admin-accent, #334EAC);
+}
+
+.nav-item.active {
+  background-color: rgba(51, 78, 172, 0.1);
+  color: var(--admin-accent, #334EAC);
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  padding: 20px 15px;
+  border-top: 1px solid var(--admin-card-border, #BAD6EB);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.logout-btn:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #EF4444;
+}
+
+/* --- DARK MODE TOGGLE --- */
+.dark-mode-toggle {
+  justify-content: flex-start;
+}
+
+.dark-mode-toggle span {
+  flex: 1;
+  text-align: left;
+}
+
+.toggle-switch {
+  width: 40px;
+  height: 22px;
+  background-color: var(--admin-card-border, #BAD6EB);
+  border-radius: 12px;
+  position: relative;
+  transition: background-color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.toggle-switch.active {
+  background-color: var(--admin-accent, #334EAC);
+}
+
+.toggle-thumb {
+  width: 16px;
+  height: 16px;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch.active .toggle-thumb {
+  transform: translateX(18px);
+}
+
+/* --- MAIN CONTENT AREA --- */
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto; /* The scrollbar is now handled inside this container */
 }
 
 /* --- TOP NAVIGATION BAR --- */
 .admin-header {
   background-color: var(--admin-surface, #FFFFFF);
   border-bottom: 1px solid var(--admin-card-border, #BAD6EB);
-  padding: 15px 40px;
+  height: 72px;
+  padding: 0 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 4px 12px rgba(8, 31, 92, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 4px 12px rgba(8, 31, 92, 0.03);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
 .admin-header-title {
   margin: 0;
-  font-size: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  font-size: 1.4rem;
+  font-weight: 700;
 }
 
-/* --- MAIN CONTENT GRID --- */
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--admin-text-main, #081F5C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.icon-button:hover {
+  background-color: rgba(8, 31, 92, 0.05);
+}
+
+.hamburger-btn, .mobile-close-btn {
+  display: none; /* Hidden on Desktop */
+}
+
+.scanner-btn {
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  gap: 8px;
+  background-color: var(--admin-accent);
+  color: #FFFFFF;
+}
+
+/* --- DASHBOARD GRID & STATS (Unchanged structure, refined spacing) --- */
 .admin-content {
   padding: 40px;
   max-width: 1200px;
@@ -39,45 +207,43 @@
   gap: 30px;
 }
 
-/* --- STATS CARDS --- */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
 }
 
 .stat-card {
   background-color: var(--admin-surface, #FFFFFF);
   border: 1px solid var(--admin-card-border, #BAD6EB);
-  border-radius: 12px;
-  padding: 20px;
+  border-radius: 16px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   box-shadow: 0 4px 6px rgba(8, 31, 92, 0.02);
 }
 
 .stat-title {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--admin-text-muted, #7096D1);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .stat-value {
   font-size: 2.5rem;
-  font-weight: bold;
+  font-weight: 800;
   margin: 0;
   color: var(--admin-text-main, #081F5C);
 }
 
-/* --- PROJECTS LIST --- */
 .projects-section {
   background-color: var(--admin-surface, #FFFFFF);
   border: 1px solid var(--admin-card-border, #BAD6EB);
-  border-radius: 12px;
-  padding: 25px;
+  border-radius: 16px;
+  padding: 25px 30px;
   box-shadow: 0 4px 6px rgba(8, 31, 92, 0.02);
 }
 
@@ -85,7 +251,7 @@
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   align-items: center;
-  padding: 15px 0;
+  padding: 18px 0;
   border-bottom: 1px solid var(--admin-card-border, #BAD6EB);
 }
 
@@ -93,15 +259,8 @@
   border-bottom: none;
 }
 
-.project-info h4 {
-  margin: 0 0 5px 0;
-}
-
-.project-info p {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--admin-text-muted, #7096D1);
-}
+.project-info h4 { margin: 0 0 5px 0; font-size: 1.1rem; }
+.project-info p { margin: 0; font-size: 0.85rem; color: var(--admin-text-muted, #7096D1); }
 
 /* --- PROGRESS BARS --- */
 .progress-container {
@@ -120,26 +279,79 @@
   transition: width 0.3s ease;
 }
 
-.progress-fill.warning {
-  background-color: #F59E0B; /* Orange for nearing capacity */
-}
+.progress-fill.warning { background-color: #F59E0B; }
+.progress-fill.danger { background-color: #EF4444; }
 
-.progress-fill.danger {
-  background-color: #EF4444; /* Red for full */
+/* --- MOBILE OVERLAY --- */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(8, 31, 92, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 45; /* Sits right underneath the sidebar (50) */
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 /* =========================================
-   MOBILE RESPONSIVENESS
+   MOBILE RESPONSIVENESS (< 768px)
    ========================================= */
 @media (max-width: 768px) {
-  .admin-header {
-    flex-direction: column;
-    gap: 15px;
-    padding: 20px;
-    text-align: center;
+  
+  /* 1. Un-pin the sidebar and slide it off-screen */
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    transform: translateX(-100%);
+    box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+  }
+
+  /* 2. Classes that activate when menu is open */
+  .admin-sidebar.open {
+    transform: translateX(0);
   }
   
+  .sidebar-overlay.open {
+    display: block;
+    opacity: 1;
+  }
+
+  /* 3. Show Hamburger and Close Buttons */
+  .hamburger-btn, .mobile-close-btn {
+    display: flex;
+  }
+
+  /* 4. Condense Header */
+  .admin-header {
+    padding: 0 20px;
+  }
+  
+  .admin-header-title {
+    font-size: 1.1rem;
+  }
+
+  /* 5. Collapse the "Abrir Escáner" text to save space, keeping only the QR icon */
+  .scanner-btn {
+    padding: 10px; /* Make it a square */
+    border-radius: 12px;
+  }
+  
+  .scanner-btn-text {
+    display: none; 
+  }
+
+  /* 6. Condense Main Content */
   .admin-content {
+    padding: 20px;
+  }
+
+  .projects-section {
     padding: 20px;
   }
 
@@ -147,5 +359,9 @@
     grid-template-columns: 1fr;
     gap: 15px;
     text-align: left;
+  }
+  
+  .project-stats {
+    text-align: left !important;
   }
 }
